@@ -132,7 +132,7 @@ class UsuarioServicioTest {
 
         Usuario actualizado = usuarioServicio.actualizarPassword(creado.getId(), "nueva456");
 
-        Usuario esperado = new Usuario(creado.getId(), "Ana Lopez", "ana@correo.com", "nueva457", true);
+        Usuario esperado = new Usuario(creado.getId(), "Ana Lopez", "ana@correo.com", "nueva456", true);
         assertUsuarioIgual(esperado, actualizado);
         assertThat(baseDatosFake.get(creado.getId()).getPassword()).isEqualTo("nueva456");
         verify(usuarioDao).save(creado);
