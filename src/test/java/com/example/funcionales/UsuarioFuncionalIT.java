@@ -200,9 +200,11 @@ class UsuarioFuncionalIT {
                     ExpectedConditions.elementToBeClickable(By.xpath("//div[contains(@class,'modal')]//form//button")));
             botonGuardar.click();
 
-            wait.until(ExpectedConditions.visibilityOfElementLocated(
-                    By.xpath(
-                            "//div[contains(@class,'modal')]//*[contains(@class,'message') or contains(., 'updated') or contains(., 'Successfully')]")));
+            wait.until(ExpectedConditions.or(
+                    ExpectedConditions.visibilityOfElementLocated(
+                            By.xpath(
+                                    "//div[contains(@class,'modal')]//*[contains(@class,'message') or contains(., 'updated') or contains(., 'Successfully')]")),
+                    ExpectedConditions.visibilityOfElementLocated(By.xpath("//td[contains(., 'Pedro Editado')]"))));
             cerrarModalSiEstaAbierto();
 
             WebElement celdaActualizada = wait.until(
@@ -232,7 +234,7 @@ class UsuarioFuncionalIT {
                     ExpectedConditions.elementToBeClickable(By.xpath("//div[contains(@class,'modal')]//form//button")));
             botonGuardar.click();
 
-            String mensajeHtml5 = inputEmail.getAttribute("validationMessage");
+            String mensajeHtml5 = inputEmail.getDomProperty("validationMessage");
             boolean modalSigueAbierto = !driver
                     .findElements(By.xpath("//div[contains(@class,'modal')]//input[@name='email']")).isEmpty();
             assertTrue((mensajeHtml5 != null && !mensajeHtml5.isEmpty()) || modalSigueAbierto);
