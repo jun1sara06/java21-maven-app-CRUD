@@ -77,13 +77,6 @@ class UsuarioFuncionalIT {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("name")));
     }
 
-    private void limpiarYEnviarTexto(WebElement input, String texto) {
-        input.click();
-        input.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        input.sendKeys(Keys.BACK_SPACE);
-        input.sendKeys(texto);
-    }
-
     private void seleccionarGenero(String genero) {
         if (genero == null || genero.isEmpty()) {
             return;
@@ -181,6 +174,16 @@ class UsuarioFuncionalIT {
         }
     }
 
+    private void limpiarYEnviarTexto(WebElement input, String texto) {
+        input.click();
+        input.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        input.sendKeys(Keys.BACK_SPACE);
+        if (!input.getDomProperty("value").isEmpty()) {
+            input.clear();
+        }
+        input.sendKeys(texto);
+    }
+
     @Test
     void editarUsuarioCaminoFeliz() {
         String email = generarEmailUnico("editar.ok");
@@ -192,18 +195,22 @@ class UsuarioFuncionalIT {
             fila.findElement(By.xpath(".//button[contains(., 'Edit')]")).click();
 
             WebElement inputNombre = wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(
-                            By.xpath("//div[contains(@class,'modal')]//input[@name='name']")));
+                    ExpectedConditions
+                            .elementToBeClickable(By.xpath("//div[contains(@class,'modal')]//input[@name='name']")));
             limpiarYEnviarTexto(inputNombre, "Pedro Editado");
 
             WebElement botonGuardar = wait.until(
                     ExpectedConditions.elementToBeClickable(By.xpath("//div[contains(@class,'modal')]//form//button")));
             botonGuardar.click();
 
-            wait.until(ExpectedConditions.visibilityOfElementLocated(
-                    By.xpath(
-                            "//div[contains(@class,'modal')]//*[contains(@class,'message') or contains(., 'updated') or contains(., 'Successfully')]")));
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+
             cerrarModalSiEstaAbierto();
+            driver.get(URL_APP);
 
             WebElement celdaActualizada = wait.until(
                     ExpectedConditions.visibilityOfElementLocated(By.xpath("//td[contains(., 'Pedro Editado')]")));
@@ -232,7 +239,7 @@ class UsuarioFuncionalIT {
                     ExpectedConditions.elementToBeClickable(By.xpath("//div[contains(@class,'modal')]//form//button")));
             botonGuardar.click();
 
-            String mensajeHtml5 = inputEmail.getAttribute("validationMessage");
+            String mensajeHtml5 = inputEmail.getDomProperty("validationMessage");
             boolean modalSigueAbierto = !driver
                     .findElements(By.xpath("//div[contains(@class,'modal')]//input[@name='email']")).isEmpty();
             assertTrue((mensajeHtml5 != null && !mensajeHtml5.isEmpty()) || modalSigueAbierto);

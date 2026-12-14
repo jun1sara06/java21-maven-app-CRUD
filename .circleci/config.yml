@@ -49,11 +49,15 @@ jobs:
           name: Ejecutando pruebas funcionales
           command: mvn -B failsafe:integration-test failsafe:verify -Dit.test=UsuarioFuncionalIT
 
-      - store_test_results:
-          path: target/surefire-reports
+      - run:
+          name: Preparar reportes JUnit para CircleCI
+          when: always
+          command: |
+            mkdir -p ~/test-results/junit
+            find target/surefire-reports target/failsafe-reports -name "TEST-*.xml" -exec cp {} ~/test-results/junit/ \;
 
       - store_test_results:
-          path: target/failsafe-reports
+          path: ~/test-results
 
 workflows:
   version: 2

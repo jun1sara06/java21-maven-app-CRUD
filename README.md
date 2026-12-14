@@ -1,5 +1,9 @@
 # Proyecto Maven con Java 21 y JUnit 5
 
+Integrantes del equipo:
+Canto Palacios Carol Estefany
+Sánchez Barrera Juan Antonio
+
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/jun1sara06/java21-maven-app-CRUD/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/jun1sara06/java21-maven-app-CRUD/tree/main)
 
 Proyecto CRUD de usuarios configurado para **Java 21** utilizando **Apache Maven**, **JUnit 5** (Jupiter), **Mockito**, **DBUnit** y **Selenium WebDriver**.
